@@ -1,2 +1,2 @@
-# a-m-store.github.io
-A-M Store Website
+# am-autocar.github.io
+am-autocar Website
