@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A&M | ملوك التفاصيل لفرش وكماليات السيارات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#050510;
+    --bg-soft:#080816;
+    --card:#0d0e22;
+    --card-line:#22244a;
+    --gold:#d4af37;
+    --gold-soft:#f4d488;
+    --cyan:#2ee6ff;
+    --violet:#9b5cff;
+    --cream:#f2f1fb;
+    --muted:#8d8fc0;
+    --whatsapp:#25d366;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--cream);
+    font-family:'Cairo', sans-serif;
+    overflow-x:hidden;
+    cursor:default;
+  }
+  h1,h2,h3,.display{ font-family:'Almarai', sans-serif; }
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  ::selection{ background:var(--violet); color:#fff; }
+
+  /* ---------- ambient layers ---------- */
+  #particles{ position:fixed; inset:0; z-index:0; pointer-events:none; }
+  .grid-bg{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:
+      linear-gradient(rgba(46,230,255,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(46,230,255,0.05) 1px, transparent 1px);
+    background-size:46px 46px;
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 90%);
+            mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 90%);
+  }
+  .aurora{ position:fixed; inset:0; z-index:0; pointer-events:none; filter:blur(70px); opacity:.55; }
+  .aurora span{
+    position:absolute; width:46vw; height:46vw; border-radius:50%;
+    mix-blend-mode:screen;
+  }
+  .aurora span:nth-child(1){ background:var(--violet); top:-10%; right:-8%; animation:float1 22s ease-in-out infinite; }
+  .aurora span:nth-child(2){ background:var(--cyan); bottom:-15%; left:-10%; animation:float2 26s ease-in-out infinite; }
+  .aurora span:nth-child(3){ background:var(--gold); top:35%; left:35%; width:30vw; height:30vw; animation:float3 18s ease-in-out infinite; opacity:.6; }
+  @keyframes float1{ 0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(-6%,8%) scale(1.15);} }
+  @keyframes float2{ 0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(8%,-6%) scale(1.1);} }
+  @keyframes float3{ 0%,100%{transform:translate(0,0) scale(1);} 50%{transform:translate(5%,5%) scale(.9);} }
+
+  .glow-text{
+    background:linear-gradient(90deg,var(--gold-soft),var(--cyan),var(--violet),var(--gold-soft));
+    background-size:300% auto;
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    animation:shine 7s linear infinite;
+  }
+  @keyframes shine{ to{background-position:300% center;} }
+
+  /* scroll reveal */
+  .reveal{ opacity:0; transform:translateY(28px); transition:opacity .8s ease, transform .8s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 5%;
+    backdrop-filter:blur(16px);
+    background:rgba(5,5,16,0.6);
+    border-bottom:1px solid var(--card-line);
+  }
+  .brand{display:flex; align-items:center; gap:12px;}
+  .brand img{width:42px; height:42px; border-radius:8px; box-shadow:0 0 24px rgba(212,175,55,0.55);}
+  .brand-name{font-family:'Almarai'; font-weight:800; font-size:1.3rem; letter-spacing:1px;}
+  .brand-name span{color:var(--gold-soft);}
+  nav ul{list-style:none; display:flex; gap:32px;}
+  nav a{font-size:.94rem; color:var(--muted); transition:.25s; position:relative;}
+  nav a:hover{color:var(--cyan);}
+  .nav-cta{
+    display:flex; align-items:center; gap:8px;
+    background:linear-gradient(120deg,var(--whatsapp),#1fae54); color:#03170b; font-weight:700;
+    padding:10px 20px; border-radius:30px; font-size:.9rem;
+    box-shadow:0 0 22px rgba(37,211,102,0.4);
+  }
+  .menu-toggle{display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none;}
+  .menu-toggle span{width:24px; height:2px; background:var(--cream);}
+
+  section{padding:110px 5%; position:relative; z-index:1;}
+
+  /* HERO */
+  .hero{
+    min-height:100vh; display:flex; align-items:center;
+    padding:200px 5% 70px; position:relative;
+  }
+  .hero-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:60px; align-items:center; width:100%;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:10px;
+    color:var(--cyan); font-size:.82rem; letter-spacing:2px;
+    border:1px solid rgba(46,230,255,0.4); padding:7px 16px; border-radius:30px;
+    margin-bottom:26px; background:rgba(46,230,255,0.05);
+    animation:pulseBorder 3s ease-in-out infinite;
+  }
+  @keyframes pulseBorder{ 0%,100%{box-shadow:0 0 0 rgba(46,230,255,0);} 50%{box-shadow:0 0 18px rgba(46,230,255,0.35);} }
+  .eyebrow::before{content:"◆"; font-size:.6rem; color:var(--gold);}
+  .hero h1{ font-size:clamp(2.5rem,5vw,4.5rem); line-height:1.15; font-weight:800; margin-bottom:22px; }
+  .hero p.lead{ font-size:1.15rem; color:var(--muted); max-width:540px; margin-bottom:36px; line-height:1.9; }
+  .cta-row{display:flex; gap:16px; flex-wrap:wrap; align-items:center;}
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:16px 30px; border-radius:10px; font-weight:700; font-size:1rem;
+    transition:.25s; border:1px solid transparent; cursor:pointer; position:relative; overflow:hidden;
+  }
+  .btn-primary{background:linear-gradient(120deg,var(--whatsapp),#1fae54); color:#03170b; box-shadow:0 0 26px rgba(37,211,102,0.4);}
+  .btn-primary:hover{transform:translateY(-3px); box-shadow:0 14px 36px rgba(37,211,102,0.5);}
+  .btn-ghost{border-color:var(--card-line); color:var(--cream); background:rgba(255,255,255,0.03);}
+  .btn-ghost:hover{border-color:var(--gold); color:var(--gold-soft); box-shadow:0 0 20px rgba(212,175,55,0.2);}
+
+  .hero-stats{display:flex; gap:30px; margin-top:48px; flex-wrap:wrap;}
+  .hero-stats div b{display:block; font-size:1.8rem; font-family:'Almarai'; color:var(--gold-soft);}
+  .hero-stats div span{color:var(--muted); font-size:.82rem;}
+
+  .hero-visual{position:relative; perspective:1200px;}
+  .hero-shield{
+    position:relative; border-radius:24px; overflow:hidden;
+    border:1px solid rgba(212,175,55,0.35);
+    background:linear-gradient(160deg,#131735,#05060f);
+    padding:26px;
+    box-shadow:0 0 70px rgba(155,92,255,0.18), inset 0 0 40px rgba(46,230,255,0.06);
+    transition:transform .3s ease;
+    transform-style:preserve-3d;
+  }
+  .hero-shield img{border-radius:16px;}
+  .hero-shield .scanline{
+    position:absolute; left:0; right:0; height:2px;
+    background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+    animation:scan 3.4s linear infinite; opacity:.8; box-shadow:0 0 12px var(--cyan);
+  }
+  @keyframes scan{ 0%{top:6%;} 100%{top:92%;} }
+  .float-tag{
+    position:absolute; bottom:-18px; right:-18px;
+    background:rgba(5,5,16,0.9); backdrop-filter:blur(10px);
+    border:1px solid rgba(212,175,55,0.4); border-radius:14px; padding:16px 20px;
+    display:flex; align-items:center; gap:12px; max-width:280px;
+  }
+  .float-tag .dot{width:10px; height:10px; border-radius:50%; background:var(--gold); flex-shrink:0; box-shadow:0 0 12px var(--gold); animation:blink 1.6s ease-in-out infinite;}
+  @keyframes blink{ 50%{opacity:.3;} }
+
+  /* TRUST BAR */
+  .trust-bar{ padding:40px 5%; border-top:1px solid var(--card-line); border-bottom:1px solid var(--card-line); background:var(--bg-soft); position:relative; z-index:1; }
+  .trust-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:24px; max-width:1200px; margin:0 auto;}
+  .trust-item{display:flex; align-items:center; gap:14px; justify-content:center;}
+  .trust-item .ic{
+    width:48px; height:48px; border-radius:12px; background:rgba(212,175,55,0.1);
+    border:1px solid rgba(212,175,55,0.3); display:flex; align-items:center; justify-content:center; font-size:1.4rem; flex-shrink:0;
+  }
+  .trust-item p{font-size:.92rem; font-weight:700; color:var(--cream);}
+
+  /* MARQUEE */
+  .marquee-wrap{ padding:30px 0; border-bottom:1px solid var(--card-line); background:var(--bg); overflow:hidden; position:relative; z-index:1;}
+  .marquee-track{ display:flex; gap:60px; width:max-content; animation:scroll 32s linear infinite; align-items:center; }
+  .marquee-track img{height:32px; width:auto; filter:grayscale(1) brightness(1.6) opacity(.5); transition:.3s;}
+  .marquee-track img:hover{filter:none; opacity:1;}
+  @keyframes scroll{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+  .section-head{max-width:680px; margin:0 auto 60px; text-align:center;}
+  .section-head .kicker{color:var(--cyan); font-size:.85rem; letter-spacing:2px; margin-bottom:14px; display:block;}
+  .section-head h2{font-size:clamp(1.8rem,3.4vw,2.6rem); font-weight:800; line-height:1.3;}
+  .section-head p{color:var(--muted); margin-top:16px; font-size:1.05rem; line-height:1.85;}
+
+  /* SERVICES */
+  .services-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:26px; max-width:1200px; margin:0 auto;}
+  .service-card{
+    background:var(--card); border:1px solid var(--card-line); border-radius:18px;
+    overflow:hidden; transition:.35s; position:relative; will-change:transform;
+  }
+  .service-card::before{
+    content:""; position:absolute; inset:0; border-radius:18px; padding:1px;
+    background:linear-gradient(135deg,transparent,rgba(212,175,55,0.6),rgba(46,230,255,0.4),transparent);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor; mask-composite:exclude;
+    opacity:0; transition:.35s; pointer-events:none;
+  }
+  .service-card:hover{ box-shadow:0 24px 60px rgba(0,0,0,0.5); }
+  .service-card:hover::before{opacity:1;}
+  .service-img{aspect-ratio:16/11; overflow:hidden; background:#10142c;}
+  .service-img img{width:100%; height:100%; object-fit:cover; transition:.5s;}
+  .service-card:hover .service-img img{transform:scale(1.08);}
+  .service-icon-box{
+    aspect-ratio:16/11; display:flex; align-items:center; justify-content:center;
+    background:radial-gradient(circle at 50% 40%, rgba(155,92,255,0.18), transparent 70%), #0d1230;
+    font-size:3rem;
+  }
+  .service-body{padding:24px;}
+  .service-body h3{font-size:1.15rem; margin-bottom:10px;}
+  .service-body p{color:var(--muted); font-size:.9rem; line-height:1.8; margin-bottom:16px;}
+  .service-link{color:var(--gold-soft); font-size:.86rem; font-weight:700; display:inline-flex; align-items:center; gap:6px;}
+  .service-link:hover{gap:10px;}
+
+  /* PROCESS */
+  .process-wrap{background:var(--bg-soft); border-top:1px solid var(--card-line); border-bottom:1px solid var(--card-line); position:relative; z-index:1;}
+  .process-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:0; position:relative; max-width:1200px; margin:0 auto;}
+  .process-grid::before{
+    content:""; position:absolute; top:26px; right:12%; left:12%; height:0;
+    border-top:2px dashed rgba(212,175,55,0.35); z-index:0;
+  }
+  .step{position:relative; z-index:1; text-align:center; padding:0 16px;}
+  .step .num{
+    width:54px; height:54px; border-radius:50%; background:var(--card); border:2px solid var(--gold);
+    display:flex; align-items:center; justify-content:center; margin:0 auto 20px;
+    font-family:'Almarai'; font-weight:800; color:var(--gold-soft); font-size:1.1rem;
+    box-shadow:0 0 24px rgba(212,175,55,0.3);
+  }
+  .step h3{font-size:1.02rem; margin-bottom:10px;}
+  .step p{color:var(--muted); font-size:.86rem; line-height:1.7;}
+
+  /* ABOUT */
+  .about-grid{display:grid; grid-template-columns:.85fr 1.15fr; gap:70px; align-items:center; max-width:1200px; margin:0 auto;}
+  .about-media{position:relative; border-radius:20px; overflow:hidden; border:1px solid var(--card-line); box-shadow:0 0 50px rgba(155,92,255,0.12);}
+  .about-media img{width:100%; aspect-ratio:3/4; object-fit:cover;}
+  .about-badge{
+    position:absolute; top:20px; left:20px;
+    background:linear-gradient(120deg,var(--gold),var(--gold-soft)); color:#1a1204; padding:10px 16px; border-radius:10px;
+    font-family:'Almarai'; font-weight:800; font-size:.85rem;
+  }
+  .feature-list{display:grid; gap:18px; margin-top:30px;}
+  .feature-item{display:flex; gap:16px; align-items:flex-start; padding:16px 0; border-bottom:1px solid var(--card-line);}
+  .feature-item .ico{
+    width:44px; height:44px; border-radius:10px; background:rgba(46,230,255,0.08);
+    border:1px solid rgba(46,230,255,0.25);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0; color:var(--cyan); font-size:1.25rem;
+  }
+  .feature-item h4{font-size:1rem; margin-bottom:5px;}
+  .feature-item p{color:var(--muted); font-size:.88rem; line-height:1.7;}
+
+  /* CONTACT */
+  .contact-wrap{background:var(--bg-soft); border-top:1px solid var(--card-line); border-bottom:1px solid var(--card-line); position:relative; z-index:1;}
+  .contact-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px; max-width:1100px; margin:0 auto;}
+  .contact-card{ background:var(--card); border:1px solid var(--card-line); border-radius:16px; padding:32px 24px; text-align:center; transition:.3s; }
+  .contact-card:hover{border-color:var(--gold); transform:translateY(-6px); box-shadow:0 20px 40px rgba(0,0,0,.4);}
+  .contact-card .ic{font-size:2rem; margin-bottom:14px;}
+  .contact-card h3{font-size:1.05rem; margin-bottom:10px;}
+  .contact-card p{color:var(--muted); font-size:.92rem; margin-bottom:18px; direction:ltr;}
+  .contact-card a.act{ display:inline-block; padding:10px 22px; border-radius:8px; font-weight:700; font-size:.88rem; background:rgba(212,175,55,0.1); border:1px solid rgba(212,175,55,0.4); color:var(--gold-soft); }
+  .contact-card.wa a.act{background:var(--whatsapp); border-color:var(--whatsapp); color:#07210f;}
+
+  /* CTA BAND */
+  .cta-band{ background:linear-gradient(120deg,#0a0c22,#1c1408); text-align:center; position:relative; z-index:1; border-top:1px solid var(--card-line); border-bottom:1px solid var(--card-line); }
+  .cta-band h2{font-size:clamp(1.6rem,3vw,2.3rem); margin-bottom:18px;}
+  .cta-band p{color:var(--muted); margin-bottom:34px; font-size:1.05rem;}
+
+  footer{padding:60px 5% 30px; background:var(--bg); position:relative; z-index:1;}
+  .footer-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr 1fr; gap:40px; padding-bottom:40px; border-bottom:1px solid var(--card-line); max-width:1200px; margin:0 auto;}
+  .footer-grid h4{font-size:.95rem; margin-bottom:18px; color:var(--gold-soft);}
+  .footer-grid ul{list-style:none; display:grid; gap:11px;}
+  .footer-grid ul a{color:var(--muted); font-size:.9rem; transition:.2s;}
+  .footer-grid ul a:hover{color:var(--cream);}
+  .footer-bottom{display:flex; justify-content:space-between; align-items:center; padding-top:24px; flex-wrap:wrap; gap:14px; max-width:1200px; margin:0 auto;}
+  .footer-bottom p{color:var(--muted); font-size:.85rem;}
+  .socials{display:flex; gap:14px;}
+  .socials a{width:38px; height:38px; border-radius:50%; border:1px solid var(--card-line); display:flex; align-items:center; justify-content:center; font-size:.9rem;}
+  .socials a:hover{border-color:var(--gold);}
+
+  /* OPENING RIBBON */
+  .ribbon{
+    position:fixed; top:74px; left:0; right:0; z-index:45;
+    display:flex; align-items:center; justify-content:center; gap:14px;
+    padding:10px 5%; text-align:center; flex-wrap:wrap;
+    background:linear-gradient(90deg, rgba(155,92,255,0.18), rgba(212,175,55,0.18), rgba(46,230,255,0.18));
+    background-size:300% auto; animation:ribbonShift 8s linear infinite;
+    border-bottom:1px solid rgba(212,175,55,0.35);
+    backdrop-filter:blur(10px);
+    font-size:.88rem;
+  }
+  @keyframes ribbonShift{ to{background-position:300% center;} }
+  .ribbon b{color:var(--gold-soft); font-family:'Almarai';}
+  .ribbon a{color:var(--cyan); font-weight:700; text-decoration:underline;}
+
+  /* LOCATION */
+  .location-wrap{ position:relative; z-index:1; }
+  .location-grid{display:grid; grid-template-columns:1fr 1fr; gap:40px; max-width:1200px; margin:0 auto; align-items:center;}
+  .location-card{
+    background:var(--card); border:1px solid var(--card-line); border-radius:18px; padding:34px;
+    position:relative; overflow:hidden;
+  }
+  .location-card::before{
+    content:""; position:absolute; inset:0; opacity:.5; pointer-events:none;
+    background:radial-gradient(circle at 90% 10%, rgba(46,230,255,0.12), transparent 60%);
+  }
+  .location-card h3{font-size:1.3rem; margin-bottom:18px; display:flex; align-items:center; gap:10px;}
+  .location-line{display:flex; gap:12px; margin-bottom:14px; align-items:flex-start;}
+  .location-line .pin{color:var(--gold-soft); font-size:1.1rem; flex-shrink:0;}
+  .location-line p{color:var(--muted); line-height:1.85; font-size:.98rem;}
+  .location-line p b{color:var(--cream); font-weight:700;}
+  .map-frame{
+    border-radius:18px; overflow:hidden; border:1px solid var(--card-line); aspect-ratio:4/3;
+    box-shadow:0 0 50px rgba(155,92,255,0.14);
+  }
+  .map-frame iframe{ width:100%; height:100%; border:0; filter:invert(92%) hue-rotate(180deg) contrast(90%); }
+
+  .wa-float{
+    position:fixed; bottom:26px; left:26px; z-index:60;
+    width:64px; height:64px; border-radius:50%; background:var(--whatsapp);
+    display:flex; align-items:center; justify-content:center; font-size:1.8rem;
+    box-shadow:0 10px 30px rgba(37,211,102,0.45);
+    animation:pulse 2.4s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(37,211,102,0.5);}
+    70%{box-shadow:0 0 0 18px rgba(37,211,102,0);}
+    100%{box-shadow:0 0 0 0 rgba(37,211,102,0);}
+  }
+
+  @media(max-width:980px){
+    nav ul, .nav-cta{display:none;}
+    .menu-toggle{display:flex;}
+    .hero-grid, .about-grid{grid-template-columns:1fr;}
+    .hero-visual{order:-1;}
+    .services-grid{grid-template-columns:repeat(2,1fr);}
+    .trust-grid{grid-template-columns:repeat(2,1fr);}
+    .process-grid{grid-template-columns:repeat(2,1fr); gap:34px;}
+    .process-grid::before{display:none;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .contact-grid{grid-template-columns:1fr;}
+    .contact-grid[style]{grid-template-columns:1fr !important;}
+    .location-grid{grid-template-columns:1fr;}
+  }
+  @media(min-width:601px) and (max-width:980px){
+    .contact-grid[style]{grid-template-columns:1fr 1fr !important;}
+  }
+  @media(max-width:600px){
+    .services-grid{grid-template-columns:1fr;}
+    .hero-stats{gap:18px;}
+    section{padding:80px 5%;}
+    .footer-grid{grid-template-columns:1fr;}
+  }
+  @media(prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+<canvas id="particles"></canvas>
+<div class="grid-bg"></div>
+<div class="aurora"><span></span><span></span><span></span></div>
+
+<header>
+  <div class="brand">
+    <img src="assets/logo.jpg" alt="A&M">
+    <div class="brand-name">A<span>&</span>M <span style="font-size:.85rem; font-weight:400; color:var(--muted);">| CAR ACCESSORIES</span></div>
+  </div>
+  <nav>
+    <ul>
+      <li><a href="#services">خدماتنا</a></li>
+      <li><a href="#location">الافتتاح</a></li>
+      <li><a href="#about">مين احنا</a></li>
+      <li><a href="#contact">تواصل معنا</a></li>
+    </ul>
+  </nav>
+  <a class="nav-cta" href="https://wa.me/201124837317?text=%D8%A7%D9%87%D9%84%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20A%26M" target="_blank">
+    💬 اطلب على واتساب
+  </a>
+  <button class="menu-toggle" aria-label="menu"><span></span><span></span><span></span></button>
+</header>
+
+<div class="ribbon">
+  🔥 <b>الافتتاح 20 أغسطس</b> — مول مرحبا، التجمع الخامس · عروض وهدايا خاصة بالافتتاح
+  <a href="#location">اعرف العنوان ←</a>
+</div>
+
+<section class="hero">
+  <div class="hero-grid">
+    <div class="reveal">
+      <span class="eyebrow">✨ الافتتاح الكبير — 20 أغسطس — مول مرحبا، التجمع الخامس</span>
+      <h1>كل ما تحتاجه سيارتك <span class="glow-text">تجده عندنا</span></h1>
+      <p class="lead">A&M متخصصة في فرش وكماليات السيارات بأعلى خامات وتركيب احترافي — تجربة متكاملة تُعيد تعريف مفهوم العناية بسيارتك، من الفرش والشاشات والصوتيات لأجهزة الإنذار والحماية.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://wa.me/201124837317?text=%D8%A7%D9%87%D9%84%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20A%26M" target="_blank">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.5-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5C10 9 9.5 7.8 9.3 7.3c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.6 1.4 5.2L2 22l4.9-1.3c1.5.8 3.2 1.3 5.1 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.3c-1.7 0-3.3-.5-4.7-1.3l-.3-.2-3.5.9.9-3.4-.2-.3C3.5 14.5 3 13.3 3 12c0-4.9 4-8.9 9-8.9s9 4 9 8.9-4.1 9.3-9 9.3z"/></svg>
+          اطلب على واتساب فورًا
+        </a>
+        <a class="btn btn-ghost" href="#location">📍 مكان الافتتاح</a>
+      </div>
+      <div class="hero-stats">
+        <div><b class="counter" data-target="100">0</b><span>% ضمان حقيقي</span></div>
+        <div><b>Pro</b><span>تركيب احترافي</span></div>
+        <div><b>A+</b><span>خامات عالية الجودة</span></div>
+        <div><b>24/7</b><span>خدمة ما بعد البيع</span></div>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="hero-shield" id="tiltShield">
+        <div class="scanline"></div>
+        <img src="assets/car_clean.jpg" alt="A&M BMW">
+        <div class="float-tag"><span class="dot"></span> فرش وكماليات بمستوى عالمي</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="trust-bar">
+  <div class="trust-grid">
+    <div class="trust-item reveal"><div class="ic">🏅</div><p>ضمان حقيقي</p></div>
+    <div class="trust-item reveal"><div class="ic">🛠️</div><p>خدمة تركيب احترافي</p></div>
+    <div class="trust-item reveal"><div class="ic">💎</div><p>خامات عالية الجودة</p></div>
+    <div class="trust-item reveal"><div class="ic">🎧</div><p>خدمة ما بعد البيع</p></div>
+  </div>
+</div>
+
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marquee"></div>
+</div>
+
+<section id="services">
+  <div class="section-head reveal">
+    <span class="kicker">خدماتنا</span>
+    <h2>منظومة متكاملة تعيد تعريف تجربة العناية بسيارتك</h2>
+    <p>مجموعة خدمات مصممة بأحدث التقنيات والخامات، وتركيب احترافي يضمن مظهر وأداء استثنائي لعربيتك.</p>
+  </div>
+  <div class="services-grid">
+
+    <div class="service-card reveal">
+      <div class="service-img"><img src="assets/seats.jpg" alt="فرش سيارات جاهز وتفصيل"></div>
+      <div class="service-body">
+        <h3>🪑 فرش سيارات جاهز وتفصيل</h3>
+        <p>فرش جلد طبيعي وصناعي بتفصيل مضبوط 100% على موديل عربيتك، جاهز أو حسب الطلب.</p>
+        <a class="service-link" href="https://wa.me/201124837317?text=عايز%20أستفسر%20عن%20فرش%20السيارات" target="_blank">اطلب السعر ←</a>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-img"><img src="assets/screens.jpg" alt="شاشات أندرويد"></div>
+      <div class="service-body">
+        <h3>📱 شاشات Android</h3>
+        <p>شاشات أندرويد بأحدث تقنيات المالتيميديا والملاحة لتجربة قيادة ذكية بالكامل.</p>
+        <a class="service-link" href="https://wa.me/201124837317?text=عايز%20أستفسر%20عن%20شاشات%20الأندرويد" target="_blank">اطلب السعر ←</a>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-img"><img src="assets/speakers.jpg" alt="أنظمة صوت وسبيكرز"></div>
+      <div class="service-body">
+        <h3>🔊 أحدث أنظمة الصوت</h3>
+        <p>سبيكرز وسماعات Subwoofer بأشهر الماركات العالمية زي JVC وKenwood، لصوت نقي وأداء استثنائي.</p>
+        <a class="service-link" href="https://wa.me/201124837317?text=عايز%20أستفسر%20عن%20أنظمة%20الصوت" target="_blank">اطلب السعر ←</a>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-img"><img src="assets/acc.jpg" alt="كماليات وإكسسوارات سيارات"></div>
+      <div class="service-body">
+        <h3>🧰 كماليات وإكسسوارات سيارات</h3>
+        <p>تشكيلة متكاملة من الإكسسوارات والكماليات الأصلية لكل احتياجات عربيتك.</p>
+        <a class="service-link" href="https://wa.me/201124837317?text=عايز%20أستفسر%20عن%20الكماليات" target="_blank">اطلب السعر ←</a>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-img"><img src="assets/led.jpg" alt="لمبات وإضاءة LED"></div>
+      <div class="service-body">
+        <h3>💡 لمبات وإضاءة LED</h3>
+        <p>لمبات LED وزينون بإضاءة أقوى ووضوح أعلى بالليل، تركيب فوري ومضمون.</p>
+        <a class="service-link" href="https://wa.me/201124837317?text=عايز%20أستفسر%20عن%20اللمبات" target="_blank">اطلب السعر ←</a>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-img"><img src="assets/wheel.jpg" alt="إكسسوارات الدركسون"></div>
+      <div class="service-body">
+        <h3>🎮 إكسسوارات الدركسون</h3>
+        <p>أغطية دركسون بخامات جلد فاخرة تضيف لمسة رياضية وراحة أكتر في القيادة.</p>
+        <a class="service-link" href="https://wa.me/201124837317?text=عايز%20أستفسر%20عن%20غطاء%20الدركسون" target="_blank">اطلب السعر ←</a>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-img"><img src="assets/care.jpg" alt="منتجات العناية والتلميع"></div>
+      <div class="service-body">
+        <h3>✨ منتجات العناية والتلميع</h3>
+        <p>معطرات ومنتجات تنظيف وتلميع أصلية تحافظ على مظهر عربيتك زي أول يوم.</p>
+        <a class="service-link" href="https://wa.me/201124837317?text=عايز%20أستفسر%20عن%20منتجات%20العناية" target="_blank">اطلب السعر ←</a>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-icon-box">🔐</div>
+      <div class="service-body">
+        <h3>أجهزة الإنذار والحماية</h3>
+        <p>أنظمة إنذار وحماية موثوقة تحافظ على أمان عربيتك في كل وقت.</p>
+        <a class="service-link" href="https://wa.me/201124837317?text=عايز%20أستفسر%20عن%20أجهزة%20الإنذار%20والحماية" target="_blank">اطلب السعر ←</a>
+      </div>
+    </div>
+
+    <div class="service-card reveal">
+      <div class="service-img"><img src="assets/brands.jpg" alt="بنشتغل مع كل الماركات"></div>
+      <div class="service-body">
+        <h3>🚘 بنشتغل مع كل الماركات</h3>
+        <p>Chevrolet، Peugeot، Geely، MG وكل الماركات — منتجات وإكسسوارات مصممة خصيصًا لموديل عربيتك.</p>
+        <a class="service-link" href="https://wa.me/201124837317?text=عايز%20أعرف%20الإكسسوارات%20المتاحة%20لعربيتي" target="_blank">اسأل عن عربيتك ←</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="process-wrap">
+  <section>
+    <div class="section-head reveal">
+      <span class="kicker">إزاي بنشتغل</span>
+      <h2>من الطلب لتسليم عربيتك — أربع خطوات بس</h2>
+    </div>
+    <div class="process-grid">
+      <div class="step reveal">
+        <div class="num">1</div>
+        <h3>كلمنا واتساب</h3>
+        <p>ابعتلنا موديل عربيتك والخدمة اللي محتاجها.</p>
+      </div>
+      <div class="step reveal">
+        <div class="num">2</div>
+        <h3>استشارة وتسعير</h3>
+        <p>هنقولك أفضل الخيارات والسعر المناسب فورًا.</p>
+      </div>
+      <div class="step reveal">
+        <div class="num">3</div>
+        <h3>تركيب احترافي</h3>
+        <p>فنيين مدربين بيركبوا المنتج بدقة وخامات مضمونة.</p>
+      </div>
+      <div class="step reveal">
+        <div class="num">4</div>
+        <h3>تسليم بضمان</h3>
+        <p>فحص نهائي وتسليم عربيتك بضمان حقيقي على الخدمة.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section id="about">
+  <div class="about-grid">
+    <div class="about-media reveal">
+      <img src="assets/logo.jpg" alt="A&M Logo">
+      <div class="about-badge">A&M</div>
+    </div>
+    <div class="reveal">
+      <span class="kicker" style="color:var(--cyan); font-size:.85rem; letter-spacing:2px;">مين احنا</span>
+      <h2 style="font-size:clamp(1.7rem,3vw,2.4rem); margin:14px 0 18px;">ملوك التفاصيل لأكسسوارات وفرش وكماليات السيارات</h2>
+      <p style="color:var(--muted); line-height:1.9; font-size:1.02rem;">A&M علامة متخصصة في فرش وكماليات السيارات، بنقدّم خامات عالية الجودة وتركيب احترافي بضمان حقيقي على كل خدمة، مع خدمة ما بعد البيع اللي بتفرقنا عن غيرنا.</p>
+
+      <div class="feature-list">
+        <div class="feature-item">
+          <div class="ico">🏅</div>
+          <div><h4>ضمان حقيقي</h4><p>ضمان فعلي على كل منتج وخدمة بنقدمها.</p></div>
+        </div>
+        <div class="feature-item">
+          <div class="ico">🛠️</div>
+          <div><h4>خدمة تركيب احترافي</h4><p>فريق فنيين مدربين على أعلى مستوى من الدقة.</p></div>
+        </div>
+        <div class="feature-item">
+          <div class="ico">💎</div>
+          <div><h4>خامات عالية الجودة</h4><p>منتجات مختارة بعناية لتدوم أطول فترة ممكنة.</p></div>
+        </div>
+        <div class="feature-item">
+          <div class="ico">🎧</div>
+          <div><h4>خدمة ما بعد البيع</h4><p>متابعة مستمرة معاك حتى بعد التركيب والتسليم.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="location-wrap">
+  <section id="location">
+    <div class="section-head reveal">
+      <span class="kicker">موعدنا معاك</span>
+      <h2>الافتتاح الكبير — 20 أغسطس 🎉</h2>
+      <p>هتلاقونا في مكان جديد كليًا بتجهيزات مختلفة تمامًا — تعالوا شوفوا بنفسكم واستلموا هداياكم.</p>
+    </div>
+    <div class="location-grid">
+      <div class="location-card reveal">
+        <h3>📍 عنوان الفرع</h3>
+        <div class="location-line"><span class="pin">🏙️</span><p><b>التجمع الخامس</b> — مول مرحبا — مدخل 2</p></div>
+        <div class="location-line"><span class="pin">🕌</span><p>خلف مسجد الحمد</p></div>
+        <div class="location-line"><span class="pin">⚖️</span><p>بجوار محكمة التجمع الخامس</p></div>
+        <div class="location-line"><span class="pin">🏪</span><p>محل <b>A&M</b></p></div>
+        <div class="location-line"><span class="pin">🎁</span><p>عروض وأسعار خاصة بمناسبة الافتتاح + هدايا لعملائنا</p></div>
+        <div class="cta-row" style="margin-top:20px;">
+          <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=%D9%85%D9%88%D9%84%20%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%A7%D9%84%D8%AA%D8%AC%D9%85%D8%B9%20%D8%A7%D9%84%D8%AE%D8%A7%D9%85%D8%B3" target="_blank">🗺️ افتح الخريطة</a>
+          <a class="btn btn-ghost" href="https://wa.me/201124837317?text=عايز%20أعرف%20تفاصيل%20الافتتاح" target="_blank">💬 اسأل عن الافتتاح</a>
+        </div>
+      </div>
+      <div class="map-frame reveal">
+        <iframe src="https://www.google.com/maps?q=%D9%85%D9%88%D9%84%20%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%A7%D9%84%D8%AA%D8%AC%D9%85%D8%B9%20%D8%A7%D9%84%D8%AE%D8%A7%D9%85%D8%B3&output=embed" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="contact-wrap">
+  <section id="contact">
+    <div class="section-head reveal">
+      <span class="kicker">تواصل معنا</span>
+      <h2>كلمنا دلوقتي بأي طريقة تناسبك</h2>
+      <p>فريقنا جاهز يرد عليك فورًا ويساعدك تختار المنتج والخدمة المناسبة لعربيتك.</p>
+    </div>
+    <div class="contact-grid" style="grid-template-columns:repeat(4,1fr);">
+      <div class="contact-card wa reveal">
+        <div class="ic">🛒</div>
+        <h3>المبيعات وحجز موعد</h3>
+        <p>01124837317</p>
+        <a class="act" href="https://wa.me/201124837317?text=عايز%20أحجز%20موعد%20أو%20أستفسر%20عن%20منتج" target="_blank">تواصل واتساب</a>
+      </div>
+      <div class="contact-card wa reveal">
+        <div class="ic">🎁</div>
+        <h3>الاستفسار عن العروض</h3>
+        <p>01558611137</p>
+        <a class="act" href="https://wa.me/201558611137?text=عايز%20أعرف%20تفاصيل%20العروض" target="_blank">تواصل واتساب</a>
+      </div>
+      <div class="contact-card wa reveal">
+        <div class="ic">📩</div>
+        <h3>الشكاوى</h3>
+        <p>01111899577</p>
+        <a class="act" href="https://wa.me/201111899577?text=عندي%20شكوى%20عايز%20أبلغ%20عنها" target="_blank">تواصل واتساب</a>
+      </div>
+      <div class="contact-card reveal">
+        <div class="ic">📘</div>
+        <h3>فيسبوك</h3>
+        <p>A&M — لفرش وكماليات السيارات</p>
+        <a class="act" href="https://www.facebook.com/share/198xB91jrH/" target="_blank">تابعنا</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="cta-band">
+  <section style="padding:100px 5%;">
+    <h2 class="reveal">مستني ليه؟ كلمنا دلوقتي على واتساب</h2>
+    <p class="reveal">رد سريع، استشارة مجانية، وأسعار تنافسية على كل خدماتنا.</p>
+    <a class="btn btn-primary reveal" style="margin:0 auto; width:fit-content;" href="https://wa.me/201124837317?text=%D8%A7%D9%87%D9%84%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20A%26M" target="_blank">
+      💬 ابدأ المحادثة دلوقتي
+    </a>
+  </section>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="brand" style="margin-bottom:14px;">
+        <img src="assets/logo.jpg" alt="A&M" style="width:36px;height:36px;">
+        <div class="brand-name">A<span>&</span>M</div>
+      </div>
+      <p style="color:var(--muted); font-size:.9rem; line-height:1.9; max-width:280px;">ملوك التفاصيل لأكسسوارات وفرش وكماليات السيارات. ضمان حقيقي، خامات عالية الجودة، وخدمة ما بعد البيع.</p>
+      <p style="color:var(--muted); font-size:.85rem; line-height:1.8; max-width:280px; margin-top:14px;">📍 مول مرحبا، مدخل 2، التجمع الخامس — خلف مسجد الحمد، بجوار محكمة التجمع الخامس.</p>
+    </div>
+    <div>
+      <h4>خدماتنا</h4>
+      <ul>
+        <li><a href="#services">فرش سيارات</a></li>
+        <li><a href="#services">صوتيات وشاشات</a></li>
+        <li><a href="#services">كماليات وإكسسوارات</a></li>
+        <li><a href="#services">حماية الطلاء</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>الشركة</h4>
+      <ul>
+        <li><a href="#about">مين احنا</a></li>
+        <li><a href="#contact">تواصل معنا</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>تواصل معنا</h4>
+      <ul>
+        <li><a href="https://wa.me/201124837317" target="_blank" style="direction:ltr; display:inline-block;">مبيعات: 01124837317</a></li>
+        <li><a href="https://wa.me/201558611137" target="_blank" style="direction:ltr; display:inline-block;">عروض: 01558611137</a></li>
+        <li><a href="https://wa.me/201111899577" target="_blank" style="direction:ltr; display:inline-block;">شكاوى: 01111899577</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 A&M — جميع الحقوق محفوظة.</p>
+    <div class="socials">
+      <a href="https://www.facebook.com/share/198xB91jrH/" target="_blank">f</a>
+      <a href="#" target="_blank">ig</a>
+      <a href="#" target="_blank">tt</a>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/201124837317?text=%D8%A7%D9%87%D9%84%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1" target="_blank" aria-label="تواصل واتساب">💬</a>
+
+<script>
+  /* ---------- brand marquee ---------- */
+  const brands = ["fiat","porsche","subaru","audi-logo-2009-download","hyundai","kia","lamborghini","suzuki","peugeot","infiniti","honda","ford","mercedes-benz","volvo","chevrolet","Volkswagen-logo-2015-1920x1080","gmc","jaguar-logo-2012-download","bmw-logo-1997-download","toyota-logo-2005-download","nissan-logo-2013-700x700","jeep","ferrari","mitsubishi"];
+  const versions = {"fiat":"1769335816","porsche":"1769335816","subaru":"1769335816","audi-logo-2009-download":"1770905859","hyundai":"1769335816","kia":"1769335816","lamborghini":"1769335816","suzuki":"1769335816","peugeot":"1769335816","infiniti":"1769335816","honda":"1769335816","ford":"1769335816","mercedes-benz":"1769335816","volvo":"1769335816","chevrolet":"1769335816","Volkswagen-logo-2015-1920x1080":"1770905990","gmc":"1769335816","jaguar-logo-2012-download":"1770905857","bmw-logo-1997-download":"1770905989","toyota-logo-2005-download":"1770905858","nissan-logo-2013-700x700":"1770905858","jeep":"1769335816","ferrari":"1769335816","mitsubishi":"1769335816"};
+  const track = document.getElementById('marquee');
+  function buildSet(){
+    let html = "";
+    brands.forEach(b=>{
+      const file = b.includes("logo") ? b : b+"-logo";
+      html += `<img src="https://sparecar.net/cdn/shop/files/${file}.png?v=${versions[b]}&width=200" alt="${b}">`;
+    });
+    return html;
+  }
+  track.innerHTML = buildSet() + buildSet();
+
+  document.querySelector('.menu-toggle').addEventListener('click', ()=>{
+    document.querySelector('.wa-float').scrollIntoView({behavior:'smooth', block:'center'});
+  });
+
+  /* ---------- scroll reveal ---------- */
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  /* ---------- counter ---------- */
+  document.querySelectorAll('.counter').forEach(el=>{
+    const target = +el.dataset.target;
+    const io2 = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          let cur = 0; const step = Math.max(1, target/40);
+          const t = setInterval(()=>{ cur += step; if(cur>=target){cur=target; clearInterval(t);} el.textContent = Math.round(cur); }, 25);
+          io2.unobserve(el);
+        }
+      });
+    }, {threshold:.5});
+    io2.observe(el);
+  });
+
+  /* ---------- 3D tilt on hero shield & cards ---------- */
+  function tilt(el, strength=10){
+    el.addEventListener('mousemove', (e)=>{
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left)/r.width - .5;
+      const y = (e.clientY - r.top)/r.height - .5;
+      el.style.transform = `rotateY(${x*strength}deg) rotateX(${-y*strength}deg)`;
+    });
+    el.addEventListener('mouseleave', ()=>{ el.style.transform = 'rotateY(0) rotateX(0)'; });
+  }
+  const shield = document.getElementById('tiltShield');
+  if(shield && window.matchMedia('(hover:hover)').matches){ tilt(shield, 8); }
+  if(window.matchMedia('(hover:hover)').matches){
+    document.querySelectorAll('.service-card').forEach(c=>tilt(c,4));
+  }
+
+  /* ---------- particle starfield ---------- */
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  let W,H,particles;
+  function resize(){
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  function initParticles(){
+    const count = Math.min(90, Math.floor(window.innerWidth/16));
+    particles = Array.from({length:count}, ()=>({
+      x:Math.random()*W, y:Math.random()*H,
+      r:Math.random()*1.6+.4,
+      vx:(Math.random()-.5)*.15, vy:(Math.random()-.5)*.15,
+      a:Math.random()*.6+.2,
+      hue: Math.random() > .6 ? 'gold' : (Math.random()>.5 ? 'cyan' : 'violet')
+    }));
+  }
+  const colors = { gold:'212,175,55', cyan:'46,230,255', violet:'155,92,255' };
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    particles.forEach(p=>{
+      p.x += p.vx; p.y += p.vy;
+      if(p.x<0) p.x=W; if(p.x>W) p.x=0;
+      if(p.y<0) p.y=H; if(p.y>H) p.y=0;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle = `rgba(${colors[p.hue]},${p.a})`;
+      ctx.shadowBlur = 6; ctx.shadowColor = `rgba(${colors[p.hue]},.8)`;
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  resize(); initParticles(); draw();
+  window.addEventListener('resize', ()=>{ resize(); initParticles(); });
+</script>
+
+</body>
+</html>
